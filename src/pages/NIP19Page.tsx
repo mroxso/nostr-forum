@@ -1,5 +1,7 @@
 import { nip19 } from 'nostr-tools';
 import { useParams } from 'react-router-dom';
+import { PostPage } from './PostPage';
+import { CommunityPage } from './CommunityPage';
 import NotFound from './NotFound';
 
 export function NIP19Page() {
@@ -16,25 +18,28 @@ export function NIP19Page() {
     return <NotFound />;
   }
 
-  const { type } = decoded;
+  const { type, data } = decoded;
 
   switch (type) {
     case 'npub':
     case 'nprofile':
-      // AI agent should implement profile view here
-      return <div>Profile placeholder</div>;
+      // Profile view could be implemented here in the future
+      return <NotFound />;
 
     case 'note':
-      // AI agent should implement note view here
-      return <div>Note placeholder</div>;
+      // Display post/note page
+      return <PostPage />;
 
     case 'nevent':
-      // AI agent should implement event view here
-      return <div>Event placeholder</div>;
+      // Display event page
+      return <PostPage />;
 
     case 'naddr':
-      // AI agent should implement addressable event view here
-      return <div>Addressable event placeholder</div>;
+      // Check if it's a community (kind 34550)
+      if ('kind' in data && data.kind === 34550) {
+        return <CommunityPage />;
+      }
+      return <NotFound />;
 
     default:
       return <NotFound />;
