@@ -15,10 +15,9 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 interface PostCardProps {
   post: Post;
-  showCommunity?: boolean;
 }
 
-export function PostCard({ post, showCommunity = false }: PostCardProps) {
+export function PostCard({ post }: PostCardProps) {
   const { user } = useCurrentUser();
   const author = useAuthor(post.event.pubkey);
   const { data: votes } = usePostVotes(post.event.id, user?.pubkey);

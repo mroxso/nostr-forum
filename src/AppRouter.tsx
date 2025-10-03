@@ -2,11 +2,8 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { ForumHeader } from "./components/forum/ForumHeader";
 
-import Index from "./pages/Index";
 import { NIP19Page } from "./pages/NIP19Page";
 import { ForumHomePage } from "./pages/ForumHomePage";
-import { CommunityPage } from "./pages/CommunityPage";
-import { PostPage } from "./pages/PostPage";
 import { SearchPage } from "./pages/SearchPage";
 import NotFound from "./pages/NotFound";
 

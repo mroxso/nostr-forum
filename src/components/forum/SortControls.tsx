@@ -1,4 +1,4 @@
-import { Flame, TrendingUp, Clock, Trophy } from 'lucide-react';
+import { Flame, Clock, Trophy } from 'lucide-react';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export type SortOption = 'hot' | 'new' | 'top';

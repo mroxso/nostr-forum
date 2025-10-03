@@ -1,16 +1,14 @@
 import { useState, useMemo } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { nip19 as nip19Tools } from 'nostr-tools';
 import { ArrowLeft, Plus, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
 import { PostCard, PostCardSkeleton } from '@/components/forum/PostCard';
 import { PostEditor } from '@/components/forum/PostEditor';
 import { SortControls, type SortOption } from '@/components/forum/SortControls';
 import { useCommunityPosts } from '@/hooks/useCommunityPosts';
-import { usePostVotes } from '@/hooks/usePostVotes';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { RelaySelector } from '@/components/RelaySelector';
 import { sortPosts } from '@/lib/sortPosts';
@@ -25,7 +23,7 @@ export function CommunityPage() {
   const identifier = naddr || nip19;
   let communityPubkey = '';
   let communityId = '';
-  let communityName = '';
+  const communityName = '';
 
   try {
     if (identifier) {

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Search, Filter } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { SearchBar } from '@/components/forum/SearchBar';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
